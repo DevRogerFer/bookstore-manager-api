@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    mail VARCHAR(100) NOT NULL UNIQUE,
+    mail VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS categories (
@@ -20,11 +20,13 @@ CREATE TABLE IF NOT EXISTS books (
     synopsis VARCHAR(500) NOT NULL
 );
 
-CREATE TYPE reading_status AS ENUM (
-    'PENDING',
-    'PROGRESS',
-    'COMPLETED'
-);
+-- create types
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'reading_status') THEN
+        CREATE TYPE reading_status AS ENUM ('PENDING', 'PROGRESS', 'COMPLETED');
+    END IF;
+END$$;
 
 CREATE TABLE IF NOT EXISTS user_reading (
     user_id UUID REFERENCES users(id) ON DELETE CASCADE NOT NULL,

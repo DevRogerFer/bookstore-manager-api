@@ -1,19 +1,24 @@
-import fs from 'fs'
+import 'dotenv/config.js';
+import fs from 'fs';
+import { pool } from '../helper.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-import { pool } from '../helper.js'
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const execMigrations = async () => {
-    const client = await pool.connect()
+    const client = await pool.connect();
     try {
-        const filePath = './01-init.sql'
-        const script = fs.readFileSync(filePath)
-        await client.query(script)
-        console.log('Migrations executed successfully!')
+        const filePath = path.join(__dirname, './01-init.sql');
+        const script = fs.readFileSync(filePath, 'utf8');
+        await client.query(script);
+        console.log('Migrations executed successfully!');
     } catch (error) {
-        console.error('Error executing migrations:', error)
+        console.error('Error executing migrations:', error);
     } finally {
-        client.release()
+        client.release();
     }
-}
+};
 
-execMigrations()
+execMigrations();

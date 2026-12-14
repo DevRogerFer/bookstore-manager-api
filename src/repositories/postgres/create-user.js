@@ -11,6 +11,10 @@ export class PostgresCreateUserRepository {
                 createUserParams.password,
             ],
         );
-        return results[0];
+        const createdUser = await PostgresHelper.query(
+            'SELECT * FROM users WHERE id = $1',
+            [createUserParams.id],
+        );
+        return createdUser[0];
     }
 }

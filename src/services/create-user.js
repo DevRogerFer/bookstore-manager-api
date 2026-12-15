@@ -1,10 +1,19 @@
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
 import { PostgresCreateUserRepository } from '../repositories/postgres/create-user.js';
+import { PostgresGetUserByEmailRepository } from '../repositories/postgres/get-user-by-email.js';
 
 export class CreateUserService {
     async createUser(createUserParams) {
-        // TODO: verificar se o e-mail já está em uso
+        const postgresGetUserByEmailRepository =
+            new PostgresGetUserByEmailRepository();
+        const userWhithProviderEmail =
+            await postgresGetUserByEmailRepository.getUserByEmail(
+                createUserParams.email,
+            );
+        if (userWhithProviderEmail) {
+            throw new Error('The provided email is already in use!');
+        }
         const userID = uuidv4();
         const hashedPassword = await bcrypt.hash(createUserParams.password, 10);
         const user = {

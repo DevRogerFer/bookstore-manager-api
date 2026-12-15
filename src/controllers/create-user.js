@@ -1,6 +1,7 @@
 import { CreateUserService } from '../services/create-user.js';
 import validator from 'validator';
 import { badRequest, created, serverError } from './helpers.js';
+import { EmailAlreadyInUseError } from '../errors/user.js';
 
 export class CreateUserController {
     async createUser(httpRequest) {
@@ -32,15 +33,16 @@ export class CreateUserController {
                 });
             }
             // chamar o service para criar o usuário
-            const createdUser = await new CreateUserService().createUser(
-                params,
-            );
+            const createUserService = new CreateUserService();
+            const createdUser = await createUserService.createUser(params);
+            // retornar o usuário criado
             return created(createdUser);
         } catch (error) {
+            if (error instanceof EmailAlreadyInUseError) {
+                return badRequest({ message: error.message });
+            }
             console.error(error);
-            return serverError({
-                errorMessage: 'Internal server error!',
-            });
+            return serverError();
         }
     }
 }

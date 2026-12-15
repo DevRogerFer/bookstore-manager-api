@@ -30,3 +30,9 @@ export const success = (body) => {
         body,
     };
 };
+
+// Função para retornar notFound com status code 404.
+export const notFound = (body) => ({
+    statusCode: 404,
+    body,
+});

@@ -1,5 +1,5 @@
 import { GetUserByIdService } from '../services/get-user-by-id.js';
-import { badRequest, serverError, success } from './helpers.js';
+import { badRequest, serverError, success, notFound } from './helpers.js';
 import validator from 'validator';
 
 export class GetUserByIdController {
@@ -15,6 +15,11 @@ export class GetUserByIdController {
             const user = await getUserByIdService.getUserById(
                 httpRequest.params.userId,
             );
+            if (!user) {
+                return notFound({
+                    message: 'User not found!',
+                });
+            }
             return success(user);
         } catch (error) {
             console.error(error);

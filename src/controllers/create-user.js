@@ -12,23 +12,22 @@ export class CreateUserController {
             for (const field of requiredFields) {
                 if (!params[field] || params[field].trim().length === 0) {
                     return badRequest({
-                        errorMessage: `Missing param: ${field}`,
+                        message: `Missing param: ${field}`,
                     });
                 }
             }
             // validar tamanho da senha
-            const passwordIsValid = params.password.length < 6;
-            if (passwordIsValid) {
+            const passwordIsNotValid = params.password.length < 6;
+            if (passwordIsNotValid) {
                 return badRequest({
-                    errorMessage:
-                        'Password must be at least 6 characters long!',
+                    message: 'Password must be at least 6 characters long!',
                 });
             }
             // validar formato do email
             const emailIsValid = validator.isEmail(params.email);
             if (!emailIsValid) {
                 return badRequest({
-                    errorMessage:
+                    message:
                         'Invalid email! Please provide a valid email address.',
                 });
             }

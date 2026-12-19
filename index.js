@@ -2,6 +2,7 @@ import 'dotenv/config.js';
 import express from 'express';
 import { CreateUserController } from './src/controllers/create-user.js';
 import { GetUserByIdController } from './src/controllers/get-user-by-id.js';
+import { UpdateUserController } from './src/controllers/update-user.js';
 
 const app = express();
 
@@ -16,6 +17,12 @@ app.post('/api/users', async (req, res) => {
 app.get('/api/users/:userId', async (req, res) => {
     const getUserByIdController = new GetUserByIdController();
     const { statusCode, body } = await getUserByIdController.getUserById(req);
+    res.status(statusCode).send(body);
+});
+
+app.patch('/api/users/:userId', async (req, res) => {
+    const updateUserController = new UpdateUserController();
+    const { statusCode, body } = await updateUserController.updateUser(req);
     res.status(statusCode).send(body);
 });
 

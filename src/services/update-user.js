@@ -13,7 +13,7 @@ export class UpdateUserService {
                 await postgresGetUserByEmailRepository.getUserByEmail(
                     updateUserParams.email,
                 );
-            if (userWithProviderEmail) {
+            if (userWithProviderEmail && userWithProviderEmail.id !== userId) {
                 throw new EmailAlreadyInUseError(updateUserParams.email);
             }
         }

@@ -1,4 +1,4 @@
-import { PostgresGetUserByIdRepository } from '../repositories/postgres/get-user-by-id.js';
+import { PostgresGetUserByIdRepository } from '../../repositories/postgres/user/get-user-by-id.js';
 
 export class GetUserByIdService {
     async getUserById(userId) {

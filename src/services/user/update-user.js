@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
-import { PostgresUpdateUserRepository } from '../repositories/postgres/update-user.js';
-import { PostgresGetUserByEmailRepository } from '../repositories/postgres/get-user-by-email.js';
-import { EmailAlreadyInUseError } from '../errors/user.js';
+import { PostgresUpdateUserRepository } from '../../repositories/postgres/user/update-user.js';
+import { PostgresGetUserByEmailRepository } from '../../repositories/postgres/user/get-user-by-email.js';
+import { EmailAlreadyInUseError } from '../../errors/user.js';
 
 export class UpdateUserService {
     async updateUser(userId, updateUserParams) {

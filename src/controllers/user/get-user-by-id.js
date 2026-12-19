@@ -1,4 +1,4 @@
-import { GetUserByIdService } from '../services/get-user-by-id.js';
+import { GetUserByIdService } from '../../services/user/get-user-by-id.js';
 import { badRequest, serverError, success, notFound } from './helpers.js';
 import validator from 'validator';
 

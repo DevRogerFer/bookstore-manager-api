@@ -1,7 +1,7 @@
-import { CreateUserService } from '../services/create-user.js';
+import { CreateUserService } from '../../services/user/create-user.js';
 import validator from 'validator';
 import { badRequest, created, serverError } from './helpers.js';
-import { EmailAlreadyInUseError } from '../errors/user.js';
+import { EmailAlreadyInUseError } from '../../errors/user.js';
 
 export class CreateUserController {
     async createUser(httpRequest) {

@@ -1,7 +1,7 @@
 import { badRequest, serverError, success } from './helpers.js';
 import validator from 'validator';
-import { UpdateUserService } from '../services/update-user.js';
-import { EmailAlreadyInUseError } from '../errors/user.js';
+import { UpdateUserService } from '../../services/user/update-user.js';
+import { EmailAlreadyInUseError } from '../../errors/user.js';
 
 export class UpdateUserController {
     async updateUser(httpRequest) {

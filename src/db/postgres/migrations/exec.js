@@ -8,17 +8,23 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const execMigrations = async () => {
-    const client = await pool.connect();
     try {
-        const filePath = path.join(__dirname, './01-init.sql');
-        const script = fs.readFileSync(filePath, 'utf8');
-        await client.query(script);
-        console.log('Migrations executed successfully!');
-    } catch (error) {
-        console.error('Error executing migrations:', error);
+        const client = await pool.connect();
+        try {
+            for (const file of ['01-init.sql', '02-seed-categories.sql']) {
+                const script = fs.readFileSync(
+                    path.join(__dirname, file),
+                    'utf8',
+                );
+                await client.query(script);
+            }
+            console.log('Migrations executed successfully!');
+        } finally {
+            client.release();
+        }
     } finally {
-        client.release();
+        await pool.end();
     }
 };
 
-execMigrations();
+await execMigrations();

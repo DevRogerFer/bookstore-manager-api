@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS books (
     cover VARCHAR(255) NOT NULL,
     isbn VARCHAR(13) NOT NULL,
     title VARCHAR(100) NOT NULL,
-    category UUID REFERENCES categories(id) ON DELETE CASCADE,
+    category UUID NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
     author VARCHAR(100) NOT NULL,
     synopsis VARCHAR(500) NOT NULL
 );

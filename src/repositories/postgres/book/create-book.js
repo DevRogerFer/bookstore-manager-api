@@ -1,4 +1,4 @@
-import { PostgresHelper } from '../../../db/postgres/helper';
+import { PostgresHelper } from '../../../db/postgres/helper.js';
 
 export class PostgresCreateBookRepository {
     async createBook(createBookParams) {
@@ -11,7 +11,7 @@ export class PostgresCreateBookRepository {
                 createBookParams.title,
                 createBookParams.author,
                 createBookParams.categoryId,
-                createBookParams.sinopsys,
+                createBookParams.synopsis,
             ],
         );
     }

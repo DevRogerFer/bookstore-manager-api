@@ -1,4 +1,4 @@
-import { badRequest, serverError, success } from './helpers.js';
+import { badRequest, serverError, success } from '../../errors/helpers.js';
 import validator from 'validator';
 import { UpdateUserService } from '../../services/user/update-user.js';
 import { EmailAlreadyInUseError } from '../../errors/user.js';

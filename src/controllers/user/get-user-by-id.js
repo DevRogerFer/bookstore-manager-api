@@ -1,5 +1,10 @@
 import { GetUserByIdService } from '../../services/user/get-user-by-id.js';
-import { badRequest, serverError, success, notFound } from './helpers.js';
+import {
+    badRequest,
+    serverError,
+    success,
+    notFound,
+} from '../../errors/helpers.js';
 import validator from 'validator';
 
 export class GetUserByIdController {

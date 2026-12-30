@@ -1,5 +1,5 @@
 import { GetBooksByCategoryService } from '../../services/category/get-books-by-category.js';
-import { serverError, success } from '../user/helpers.js';
+import { serverError, success } from '../../errors/helpers.js';
 
 export class GetBooksByCategoryController {
     async getBooksByCategory(httpRequest) {
